@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>党建知识答题 · 2026</title>
+<style>
+:root{
+  --red:#c62828; --red-dark:#8e1616; --red-light:#e53935;
+  --gold:#e8b04b; --bg:#f4f5f7; --card:#fff;
+  --text:#2b2b2b; --muted:#8a8f98; --line:#eceff3;
+  --success:#2e7d32; --success-bg:#eaf5ea;
+  --danger:#c62828; --danger-bg:#fdecec;
+  --shadow:0 6px 20px rgba(120,20,20,.08);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+  background:#e8eaee; color:var(--text); line-height:1.6;
+  display:flex; justify-content:center; min-height:100vh;
+}
+.phone{width:100%;max-width:430px;background:var(--bg);min-height:100vh;position:relative;box-shadow:0 0 40px rgba(0,0,0,.1);display:flex;flex-direction:column;overflow:hidden}
+.statusbar{height:28px;background:var(--red-dark);color:rgba(255,255,255,.85);font-size:11px;display:flex;align-items:center;justify-content:space-between;padding:0 18px;flex-shrink:0}
+.app{flex:1;padding-bottom:62px;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.page{display:none;min-height:100%;animation:fade .25s ease}
+.page.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* 顶部通用 */
+.hero{background:linear-gradient(135deg,var(--red-dark),var(--red) 55%,var(--red-light));color:#fff;padding:26px 20px 58px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-40px;top:-40px;width:180px;height:180px;border-radius:50%;border:1px solid rgba(255,255,255,.13)}
+.hero::before{content:"";position:absolute;right:20px;top:60px;width:110px;height:110px;border-radius:50%;border:1px solid rgba(255,255,255,.1)}
+.hero-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.25);padding:3px 10px;border-radius:20px;font-size:11px;letter-spacing:1px;margin-bottom:12px}
+.hero h1{font-size:21px;line-height:1.4;font-weight:700;letter-spacing:.5px}
+.hero p{font-size:12px;opacity:.82;margin-top:8px}
+.star{color:var(--gold);font-size:13px}
+
+/* 首页 */
+.home-body{padding:0 16px 20px;margin-top:-38px;position:relative;z-index:2}
+.stat-card{background:var(--card);border-radius:14px;box-shadow:var(--shadow);display:flex;padding:16px 0;text-align:center}
+.stat-item{flex:1;position:relative}
+.stat-item+.stat-item::before{content:"";position:absolute;left:0;top:4px;bottom:4px;width:1px;background:var(--line)}
+.stat-num{font-size:22px;font-weight:800;color:var(--red);line-height:1.2}
+.stat-label{font-size:11px;color:var(--muted);margin-top:3px}
+.section-title{font-size:14px;font-weight:700;margin:22px 2px 12px;display:flex;align-items:center;gap:8px}
+.section-title::before{content:"";width:3px;height:15px;background:var(--red);border-radius:2px}
+.mode-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.mode-card{background:var(--card);border-radius:14px;padding:17px 14px;box-shadow:var(--shadow);cursor:pointer;transition:.15s;border:1px solid transparent}
+.mode-card:active{transform:scale(.97);border-color:var(--red)}
+.mode-icon{width:38px;height:38px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:19px;margin-bottom:10px}
+.mode-card h3{font-size:14px;font-weight:700}
+.mode-card p{font-size:11px;color:var(--muted);margin-top:3px;line-height:1.45}
+.tip-card{margin-top:20px;background:linear-gradient(135deg,#fff8e8,#fffdf8);border:1px solid #f5e3bd;border-radius:12px;padding:13px 14px;font-size:12px;color:#8a6d2f;line-height:1.7}
+.tip-card b{color:#a67c1e}
+
+/* 分类页 */
+.sub-hero{background:linear-gradient(135deg,var(--red-dark),var(--red));color:#fff;padding:20px 20px 26px}
+.sub-hero h2{font-size:19px;font-weight:700}
+.sub-hero p{font-size:12px;opacity:.8;margin-top:4px}
+.list-body{padding:16px;display:flex;flex-direction:column;gap:11px}
+.cat-card{background:var(--card);border-radius:13px;padding:15px;box-shadow:var(--shadow);display:flex;align-items:center;gap:13px;cursor:pointer;transition:.15s;border-left:3px solid var(--red)}
+.cat-card:active{transform:scale(.98)}
+.cat-index{width:40px;height:40px;border-radius:10px;background:#fdecec;color:var(--red);display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:800;flex-shrink:0}
+.cat-info{flex:1}
+.cat-info h3{font-size:14px;font-weight:700}
+.cat-info p{font-size:11px;color:var(--muted);margin-top:2px}
+.cat-arrow{color:#c8ccd2;font-size:18px}
+
+/* 答题页 */
+.quiz-head{background:linear-gradient(135deg,var(--red-dark),var(--red));color:#fff;padding:14px 16px 16px;position:sticky;top:0;z-index:10}
+.quiz-top{display:flex;align-items:center;gap:12px;font-size:13px}
+.back-btn{background:rgba(255,255,255,.16);border:none;color:#fff;width:28px;height:28px;border-radius:8px;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.quiz-title{flex:1;font-weight:600;font-size:14px}
+.quiz-count{font-size:12px;opacity:.9}
+.progress-track{height:5px;background:rgba(255,255,255,.22);border-radius:3px;margin-top:12px;overflow:hidden}
+.progress-fill{height:100%;background:var(--gold);border-radius:3px;transition:width .3s}
+.quiz-body{padding:16px}
+.q-meta{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.type-tag{font-size:11px;padding:2px 9px;border-radius:5px;background:#fdecec;color:var(--red);font-weight:600}
+.cat-tag{font-size:11px;padding:2px 9px;border-radius:5px;background:#eef1f5;color:#6b7280}
+.q-text{font-size:16px;font-weight:600;line-height:1.7;margin-bottom:18px;color:#1f2329}
+.q-text .blank{color:var(--red)}
+.options{display:flex;flex-direction:column;gap:10px}
+.opt{display:flex;align-items:flex-start;gap:11px;background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:13px 13px;cursor:pointer;transition:.15s;line-height:1.6;font-size:14px}
+.opt:active{transform:scale(.99)}
+.opt-key{width:25px;height:25px;border-radius:7px;background:#f2f4f7;color:#6b7280;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+.opt.selected{border-color:var(--red);background:#fff8f8}
+.opt.selected .opt-key{background:var(--red);color:#fff}
+.opt.correct{border-color:var(--success);background:var(--success-bg)}
+.opt.correct .opt-key{background:var(--success);color:#fff}
+.opt.wrong{border-color:var(--danger);background:var(--danger-bg)}
+.opt.wrong .opt-key{background:var(--danger);color:#fff}
+.opt.disabled{cursor:default}
+.feedback{margin-top:16px;border-radius:12px;padding:14px;display:none;font-size:13px;line-height:1.75}
+.feedback.show{display:block;animation:fade .25s}
+.feedback.ok{background:var(--success-bg);border:1px solid #bfe0c2;color:#1b5e20}
+.feedback.no{background:var(--danger-bg);border:1px solid #f3c4c4;color:#8e1c1c}
+.fb-title{font-weight:700;font-size:14px;margin-bottom:6px;display:flex;align-items:center;gap:6px}
+.fb-ans{font-size:12px;margin-top:7px;padding-top:7px;border-top:1px dashed rgba(0,0,0,.12)}
+.quiz-footer{padding:8px 16px 24px}
+.btn{width:100%;border:none;border-radius:12px;padding:14px;font-size:15px;font-weight:700;cursor:pointer;transition:.15s}
+.btn:active{transform:scale(.98)}
+.btn-primary{background:linear-gradient(135deg,var(--red),var(--red-light));color:#fff;box-shadow:0 5px 14px rgba(198,40,40,.25)}
+.btn-ghost{background:#fff;color:var(--red);border:1.5px solid var(--red)}
+.btn:disabled{opacity:.45;cursor:not-allowed;box-shadow:none;transform:none}
+
+/* 结果页 */
+.result-hero{background:linear-gradient(135deg,var(--red-dark),var(--red));color:#fff;padding:30px 20px 60px;text-align:center;position:relative;overflow:hidden}
+.result-hero::after{content:"";position:absolute;left:50%;top:-70px;transform:translateX(-50%);width:260px;height:260px;border:1px solid rgba(255,255,255,.1);border-radius:50%}
+.score-ring{position:relative;width:138px;height:138px;margin:0 auto 12px}
+.score-ring svg{transform:rotate(-90deg)}
+.score-ring .bg{stroke:rgba(255,255,255,.2)}
+.score-ring .fg{stroke:var(--gold);stroke-linecap:round;transition:stroke-dashoffset .8s ease}
+.score-inner{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.score-num{font-size:38px;font-weight:800;line-height:1}
+.score-unit{font-size:12px;opacity:.85;margin-top:3px}
+.result-hero h2{font-size:19px;font-weight:700}
+.result-hero p{font-size:12px;opacity:.85;margin-top:5px}
+.result-body{padding:0 16px 24px;margin-top:-38px;position:relative;z-index:2}
+.result-stats{background:var(--card);border-radius:14px;box-shadow:var(--shadow);display:flex;text-align:center;padding:15px 0}
+.result-stats .stat-num{font-size:18px}
+.wrong-review{background:var(--card);border-radius:14px;box-shadow:var(--shadow);margin-top:14px;overflow:hidden}
+.review-head{padding:13px 15px;border-bottom:1px solid var(--line);font-size:14px;font-weight:700;display:flex;justify-content:space-between;align-items:center}
+.review-head span{font-size:11px;color:var(--muted);font-weight:400}
+.review-item{padding:13px 15px;border-bottom:1px solid var(--line)}
+.review-item:last-child{border-bottom:none}
+.review-q{font-size:13px;line-height:1.6;font-weight:600}
+.review-a{font-size:12px;color:var(--success);margin-top:5px}
+.review-e{font-size:12px;color:var(--muted);margin-top:4px;line-height:1.6}
+.result-btns{display:flex;gap:10px;margin-top:16px}
+.result-btns .btn{flex:1}
+
+/* 错题本 */
+.tabs{display:flex;background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.tab{flex:1;text-align:center;padding:13px 0;font-size:13px;color:var(--muted);position:relative;cursor:pointer}
+.tab.active{color:var(--red);font-weight:700}
+.tab.active::after{content:"";position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:26px;height:3px;background:var(--red);border-radius:2px}
+.empty{text-align:center;padding:60px 20px;color:var(--muted)}
+.empty-icon{font-size:44px;opacity:.35;margin-bottom:12px}
+.empty p{font-size:13px}
+.wrong-card{background:var(--card);border-radius:12px;padding:14px;box-shadow:var(--shadow);margin-bottom:10px}
+.wrong-card .q-meta{margin-bottom:8px}
+.wrong-card h4{font-size:14px;line-height:1.6;font-weight:600}
+.wrong-count{font-size:11px;color:var(--danger);background:var(--danger-bg);padding:1px 7px;border-radius:10px}
+
+/* 我的 */
+.me-hero{background:linear-gradient(135deg,var(--red-dark),var(--red));color:#fff;padding:28px 20px 50px}
+.me-hero h2{font-size:19px;font-weight:700}
+.me-hero p{font-size:12px;opacity:.8;margin-top:4px}
+.me-body{padding:0 16px 24px;margin-top:-32px;position:relative;z-index:2}
+.history-card{background:var(--card);border-radius:13px;box-shadow:var(--shadow);padding:13px 15px;margin-bottom:10px;display:flex;align-items:center;gap:12px}
+.history-score{width:48px;height:48px;border-radius:50%;background:#fdecec;color:var(--red);display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:800;flex-shrink:0}
+.history-info{flex:1;min-width:0}
+.history-info h4{font-size:13px;font-weight:700}
+.history-info p{font-size:11px;color:var(--muted);margin-top:2px}
+.history-date{font-size:10px;color:#b0b4bb;text-align:right;line-height:1.5}
+.clear-btn{width:100%;margin-top:14px;background:#fff;color:#999;border:1px solid var(--line);border-radius:12px;padding:13px;font-size:13px;cursor:pointer}
+
+/* 底部导航 */
+.tabbar{position:absolute;bottom:0;left:0;right:0;height:62px;background:#fff;border-top:1px solid var(--line);display:flex;z-index:20;box-shadow:0 -2px 12px rgba(0,0,0,.03)}
+.tabbar.hidden{display:none}
+.tabbar-item{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:#9aa0a8;font-size:10px;cursor:pointer}
+.tabbar-item.active{color:var(--red)}
+.tabbar-icon{font-size:20px;line-height:1}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%) translateY(10px);background:rgba(30,30,30,.88);color:#fff;padding:9px 18px;border-radius:20px;font-size:13px;opacity:0;transition:.25s;z-index:99;pointer-events:none;white-space:nowrap}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="statusbar"><span>党建知识答题</span><span>2026 · 学习助手</span></div>
+  <div class="app" id="app">
+
+    <!-- 首页 -->
+    <div class="page active" id="page-home">
+      <div class="hero">
+        <div class="hero-badge"><span class="star">★</span> 2026年高校党员、干部重点学习</div>
+        <h1>党建知识答题</h1>
+        <p>主题教育 · 时事政策 · 应知应会</p>
+      </div>
+      <div class="home-body">
+        <div class="stat-card">
+          <div class="stat-item"><div class="stat-num" id="statTotal">0</div><div class="stat-label">题库总量</div></div>
+          <div class="stat-item"><div class="stat-num" id="statDone">0</div><div class="stat-label">累计答题</div></div>
+          <div class="stat-item"><div class="stat-num" id="statRate">0%</div><div class="stat-label">正确率</div></div>
+        </div>
+        <div class="section-title">选择答题模式</div>
+        <div class="mode-grid">
+          <div class="mode-card" onclick="startQuiz('sequence')">
+            <div class="mode-icon" style="background:#fdecec;color:#c62828">📖</div>
+            <h3>顺序练习</h3><p>按题库顺序逐题练习</p>
+          </div>
+          <div class="mode-card" onclick="showPage('cats')">
+            <div class="mode-icon" style="background:#fff4e0;color:#c98a1e">🗂️</div>
+            <h3>分类练习</h3><p>按五大专题专项突破</p>
+          </div>
+          <div class="mode-card" onclick="startQuiz('random')">
+            <div class="mode-icon" style="background:#eaf5ea;color:#2e7d32">🎲</div>
+            <h3>随机测试</h3><p>随机抽取20题模拟测试</p>
+          </div>
+          <div class="mode-card" onclick="startQuiz('wrong')">
+            <div class="mode-icon" style="background:#f3eefe;color:#7b52c9">📕</div>
+            <h3>错题重练</h3><p>针对错题巩固强化</p>
+          </div>
+        </div>
+        <div class="tip-card">
+          <b>学习提示：</b>题库依据《2026年高校党员、干部重点学习内容汇编》整理，涵盖党的基本理论、组织制度、纪律作风、年度重大部署和高校党建特色要求。条目内容以党章党规和中央文件原文为准。
+        </div>
+      </div>
+    </div>
+
+    <!-- 分类页 -->
+    <div class="page" id="page-cats">
+      <div class="sub-hero"><h2>分类练习</h2><p>按专题分类，逐项掌握应知应会知识点</p></div>
+      <div class="list-body" id="catList"></div>
+    </div>
+
+    <!-- 答题页 -->
+    <div class="page" id="page-quiz">
+      <div class="quiz-head">
+        <div class="quiz-top">
+          <button class="back-btn" onclick="quitQuiz()">‹</button>
+          <div class="quiz-title" id="quizTitle">顺序练习</div>
+          <div class="quiz-count" id="quizCount">1 / 118</div>
+        </div>
+        <div class="progress-track"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+      </div>
+      <div class="quiz-body">
+        <div class="q-meta"><span class="type-tag" id="typeTag">单选题</span><span class="cat-tag" id="catTag">基本理论</span></div>
+        <div class="q-text" id="qText"></div>
+        <div class="options" id="options"></div>
+        <div class="feedback" id="feedback"></div>
+      </div>
+      <div class="quiz-footer"><button class="btn btn-primary" id="submitBtn" onclick="handleSubmit()" disabled>提交答案</button></div>
+    </div>
+
+    <!-- 结果页 -->
+    <div class="page" id="page-result">
+      <div class="result-hero">
+        <div class="score-ring">
+          <svg width="138" height="138">
+            <circle class="bg" cx="69" cy="69" r="60" fill="none" stroke-width="7"></circle>
+            <circle class="fg" id="scoreCircle" cx="69" cy="69" r="60" fill="none" stroke-width="7" stroke-dasharray="377" stroke-dashoffset="377"></circle>
+          </svg>
+          <div class="score-inner"><div class="score-num" id="scoreNum">0</div><div class="score-unit">总分</div></div>
+        </div>
+        <h2 id="resultTitle">答题完成</h2>
+        <p id="resultSub">继续加油，巩固学习成果</p>
+      </div>
+      <div class="result-body">
+        <div class="result-stats">
+          <div class="stat-item"><div class="stat-num" id="resCorrect">0</div><div class="stat-label">答对</div></div>
+          <div class="stat-item"><div class="stat-num" id="resWrong">0</div><div class="stat-label">答错</div></div>
+          <div class="stat-item"><div class="stat-num" id="resRate">0%</div><div class="stat-label">正确率</div></div>
+          <div class="stat-item"><div class="stat-num" id="resTime">0′</div><div class="stat-label">用时</div></div>
+        </div>
+        <div id="reviewWrap"></div>
+        <div class="result-btns">
+          <button class="btn btn-ghost" onclick="showPage('home')">返回首页</button>
+          <button class="btn btn-primary" onclick="startQuiz(S.lastMode,S.lastCat)">再来一次</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 错题页 -->
+    <div class="page" id="page-wrong">
+      <div class="sub-hero"><h2>错题本</h2><p id="wrongSub">自动收录答错题目，便于查漏补缺</p></div>
+      <div id="wrongList" class="list-body"></div>
+    </div>
+
+    <!-- 我的页 -->
+    <div class="page" id="page-me">
+      <div class="me-hero"><h2>学习档案</h2><p>记录每一次学习成长</p></div>
+      <div class="me-body">
+        <div class="stat-card">
+          <div class="stat-item"><div class="stat-num" id="meDone">0</div><div class="stat-label">累计答题</div></div>
+          <div class="stat-item"><div class="stat-num" id="meCorrect">0</div><div class="stat-label">累计答对</div></div>
+          <div class="stat-item"><div class="stat-num" id="meRate">0%</div><div class="stat-label">总正确率</div></div>
+        </div>
+        <div class="section-title">测试记录</div>
+        <div id="historyList"></div>
+        <button class="clear-btn" onclick="clearAll()">清除全部学习数据</button>
+      </div>
+    </div>
+
+  </div>
+  <div class="tabbar" id="tabbar">
+    <div class="tabbar-item active" data-page="home" onclick="showPage('home')"><div class="tabbar-icon">🏠</div><div>首页</div></div>
+    <div class="tabbar-item" data-page="cats" onclick="showPage('cats')"><div class="tabbar-icon">📚</div><div>分类</div></div>
+    <div class="tabbar-item" data-page="wrong" onclick="showPage('wrong')"><div class="tabbar-icon">📕</div><div>错题</div></div>
+    <div class="tabbar-item" data-page="me" onclick="showPage('me')"><div class="tabbar-icon">👤</div><div>我的</div></div>
+  </div>
+  <div class="toast" id="toast"></div>
+</div>
+
+<script>
+/* 题库来源：《2026年高校党员、干部重点学习内容汇编》
+   题型：single 单选 / multiple 多选 / judge 判断
+   分类：基本理论 / 组织制度 / 纪律作风 / 年度部署 / 高校党建
+*/
+const QUESTION_BANK = [
+  /* ==================== 单选题 ==================== */
+  {id:1,t:'single',c:'基本理论',q:'中国共产党的性质是（  ）。',o:['中国工人阶级的先锋队，同时是中国人民和中华民族的先锋队','中国农民阶级的先锋队','中国知识分子的先锋队','中国社会各阶层的先锋队'],a:[0],e:'党章总纲规定：中国共产党是中国工人阶级的先锋队，同时是中国人民和中华民族的先锋队，是中国特色社会主义事业的领导核心。'},
+  {id:2,t:'single',c:'基本理论',q:'党的最高理想和最终目标是（  ）。',o:['实现共产主义','实现中华民族伟大复兴','建设社会主义现代化强国','实现全体人民共同富裕'],a:[0],e:'党章总纲明确规定，党的最高理想和最终目标是实现共产主义。'},
+  {id:3,t:'single',c:'基本理论',q:'中国共产党的初心和使命是（  ）。',o:['为中国人民谋幸福，为中华民族谋复兴','为世界人民谋大同','实现国家富强民族振兴','全面建成小康社会'],a:[0],e:'党的十九大报告指出：中国共产党人的初心和使命，就是为中国人民谋幸福，为中华民族谋复兴。'},
+  {id:4,t:'single',c:'基本理论',q:'党的根本宗旨是（  ）。',o:['全心全意为人民服务','实现共产主义','实事求是','群众路线'],a:[0],e:'党章总纲规定，党的根本宗旨是全心全意为人民服务。'},
+  {id:5,t:'single',c:'基本理论',q:'党的思想路线是（  ）。',o:['一切从实际出发，理论联系实际，实事求是，在实践中检验真理和发展真理','一切为了群众，一切依靠群众','独立自主，自力更生','与时俱进，开拓创新'],a:[0],e:'表1第6条：党的思想路线是一切从实际出发，理论联系实际，实事求是，在实践中检验真理和发展真理。'},
+  {id:6,t:'single',c:'基本理论',q:'党的群众路线是（  ）。',o:['一切为了群众，一切依靠群众，从群众中来，到群众中去','从群众中来，到群众中去，一切为了群众','全心全意为人民服务','密切联系群众'],a:[0],e:'表1第7条：党的群众路线是一切为了群众，一切依靠群众，从群众中来，到群众中去。'},
+  {id:7,t:'single',c:'基本理论',q:'新时代我国社会主要矛盾是（  ）。',o:['人民日益增长的美好生活需要和不平衡不充分的发展之间的矛盾','人民日益增长的物质文化需要同落后的社会生产之间的矛盾','人民内部矛盾','生产力与生产关系的矛盾'],a:[0],e:'表1第14条：我国社会主要矛盾是人民日益增长的美好生活需要和不平衡不充分的发展之间的矛盾。'},
+  {id:8,t:'single',c:'基本理论',q:'新发展理念的内容是（  ）。',o:['创新、协调、绿色、开放、共享','创新、协调、绿色、开放、共赢','创新、协调、生态、开放、共享','改革、协调、绿色、开放、共享'],a:[0],e:'表1第16条：新发展理念是创新、协调、绿色、开放、共享。'},
+  {id:9,t:'single',c:'基本理论',q:'新发展格局是（  ）。',o:['以国内大循环为主体、国内国际双循环相互促进','以国际大循环为主体','国内国际双循环并重','以出口为导向'],a:[0],e:'表1第17条：新发展格局是以国内大循环为主体、国内国际双循环相互促进。'},
+  {id:10,t:'single',c:'基本理论',q:'伟大建党精神的内容是（  ）。',o:['坚持真理、坚守理想，践行初心、担当使命，不怕牺牲、英勇斗争，对党忠诚、不负人民','自力更生、艰苦奋斗，实事求是、开拓创新','坚定信念、实事求是，独立自主、敢闯新路','热爱祖国、无私奉献，自力更生、艰苦奋斗'],a:[0],e:'表1第20条：伟大建党精神是坚持真理、坚守理想，践行初心、担当使命，不怕牺牲、英勇斗争，对党忠诚、不负人民。'},
+  {id:11,t:'single',c:'基本理论',q:'"三个务必"是指（  ）。',o:['务必不忘初心、牢记使命，务必谦虚谨慎、艰苦奋斗，务必敢于斗争、善于斗争','务必坚持真理、坚守理想，务必践行初心、担当使命，务必不怕牺牲、英勇斗争','务必坚定信念、务必艰苦奋斗、务必敢于胜利','务必实事求是、务必群众路线、务必独立自主'],a:[0],e:'表1第21条：务必不忘初心、牢记使命，务必谦虚谨慎、艰苦奋斗，务必敢于斗争、善于斗争。'},
+
+  {id:12,t:'single',c:'组织制度',q:'高等学校实行的领导体制是（  ）。',o:['党委领导下的校长负责制','校长负责制','党委负责制','董事会领导下的校长负责制'],a:[0],e:'表2第3条：高校领导体制为党委领导下的校长负责制。党委统一领导学校工作，讨论决定学校重大事项；校长依法依规负责教学、科研和行政管理。'},
+  {id:13,t:'single',c:'组织制度',q:'高校党的基层委员会每届任期为（  ）。',o:['5年','3年','4年','2年'],a:[0],e:'表2第4条：高校党的基层委员会每届任期5年；院（系）党组织、党支部委员会每届任期3年。'},
+  {id:14,t:'single',c:'组织制度',q:'院（系）党组织、党支部委员会每届任期为（  ）。',o:['3年','5年','4年','2年'],a:[0],e:'表2第4条：院（系）党组织、党支部委员会每届任期3年。'},
+  {id:15,t:'single',c:'组织制度',q:'支部党员大会一般（  ）召开1次。',o:['每季度','每月','每半年','每年'],a:[0],e:'表2第5条：支部党员大会一般每季度召开1次。'},
+  {id:16,t:'single',c:'组织制度',q:'支部委员会会议一般（  ）召开1次。',o:['每月','每季度','每半年','每周'],a:[0],e:'表2第5条：支部委员会会议一般每月召开1次。'},
+  {id:17,t:'single',c:'组织制度',q:'党小组会一般（  ）召开1次。',o:['每月','每季度','每半年','每周'],a:[0],e:'表2第5条：党小组会一般每月召开1次。'},
+  {id:18,t:'single',c:'组织制度',q:'党课（  ）至少安排1次。',o:['每季度','每月','每半年','每年'],a:[0],e:'表2第5条：党课每季度至少安排1次。'},
+  {id:19,t:'single',c:'组织制度',q:'主题党日一般（  ）相对固定1天开展。',o:['每月','每季度','每半年','每周'],a:[0],e:'表2第6条：主题党日每月相对固定1天开展，组织党员集中学习、过组织生活、进行民主议事和志愿服务。'},
+  {id:20,t:'single',c:'组织制度',q:'党支部组织生活会（  ）至少召开1次，一般安排在第四季度。',o:['每年','每半年','每季度','每月'],a:[0],e:'表2第7条：组织生活会党支部每年至少召开1次，一般安排在第四季度，以开展批评和自我批评为中心内容。'},
+  {id:21,t:'single',c:'组织制度',q:'民主评议党员（  ）开展1次，通常与组织生活会结合进行。',o:['每年','每半年','每季度','每两年'],a:[0],e:'表2第8条：民主评议党员每年开展1次，按个人自评、党员互评、民主测评、组织评定的程序开展。'},
+  {id:22,t:'single',c:'组织制度',q:'党支部书记与党员、党员与党员之间经常性开展谈心谈话，每年至少开展（  ）。',o:['1次','2次','3次','4次'],a:[0],e:'表2第9条：谈心谈话每年至少开展1次。'},
+  {id:23,t:'single',c:'组织制度',q:'入党介绍人由（  ）正式党员担任。',o:['2名','1名','3名','4名'],a:[0],e:'表2第15条：入党介绍人由2名正式党员担任。'},
+  {id:24,t:'single',c:'组织制度',q:'预备党员的预备期为（  ）。',o:['1年','2年','6个月','3个月'],a:[0],e:'表2第16条：预备期为1年，预备期满应及时讨论其转正问题。'},
+  {id:25,t:'single',c:'组织制度',q:'发展对象集中培训一般不少于（  ）。',o:['3天或24个学时','5天或40个学时','7天或56个学时','1天或8个学时'],a:[0],e:'表2第14条：一般不少于3天或24个学时；除个别特殊情况外，未经培训不能发展入党。'},
+
+  {id:26,t:'single',c:'纪律作风',q:'党的六项纪律是（  ）。',o:['政治纪律、组织纪律、廉洁纪律、群众纪律、工作纪律、生活纪律','政治纪律、组织纪律、宣传纪律、群众纪律、工作纪律、生活纪律','政治纪律、组织纪律、廉洁纪律、群众纪律、学习纪律、生活纪律','政治纪律、组织纪律、廉洁纪律、群众纪律、工作纪律、保密纪律'],a:[0],e:'表3第1条：党的六项纪律是政治纪律、组织纪律、廉洁纪律、群众纪律、工作纪律、生活纪律。'},
+  {id:27,t:'single',c:'纪律作风',q:'下列哪一项不属于党的纪律处分种类（  ）。',o:['记过','警告','严重警告','开除党籍'],a:[0],e:'表3第2条：纪律处分种类为警告、严重警告、撤销党内职务、留党察看、开除党籍五种，不含"记过"。'},
+  {id:28,t:'single',c:'纪律作风',q:'留党察看处分最长不超过（  ）。',o:['二年','一年','三年','五年'],a:[0],e:'表3第3条：留党察看处分分为留党察看一年、留党察看二年，最长不超过二年。'},
+  {id:29,t:'single',c:'纪律作风',q:'"四风"是指（  ）。',o:['形式主义、官僚主义、享乐主义、奢靡之风','形式主义、官僚主义、享乐主义、浮夸之风','形式主义、官僚主义、个人主义、奢靡之风','主观主义、官僚主义、享乐主义、奢靡之风'],a:[0],e:'表3第6条："四风"是形式主义、官僚主义、享乐主义、奢靡之风。'},
+  {id:30,t:'single',c:'纪律作风',q:'一体推进"三不腐"是指（  ）。',o:['不敢腐、不能腐、不想腐','不敢腐、不能腐、不愿腐','不敢腐、不会腐、不想腐','不能腐、不想腐、不愿腐'],a:[0],e:'表3第7条：一体推进不敢腐、不能腐、不想腐同时发力、同向发力、综合发力。'},
+  {id:31,t:'single',c:'纪律作风',q:'管党治党责任中，党委（党组）负（  ）。',o:['主体责任','监督责任','直接责任','领导责任'],a:[0],e:'表3第8条：党委（党组）负主体责任，纪委负监督责任；党委书记履行第一责任人责任，班子成员落实"一岗双责"。'},
+  {id:32,t:'single',c:'纪律作风',q:'巡视是（  ），本质是政治监督，一届党委任期内实现巡视全覆盖。',o:['政治巡视','业务巡视','专项检查','工作督察'],a:[0],e:'表3第11条：巡视是政治巡视，本质是政治监督，一届党委任期内实现巡视全覆盖。'},
+
+  {id:33,t:'single',c:'年度部署',q:'2026年全党开展的集中教育是（  ）。',o:['树立和践行正确政绩观学习教育','党史学习教育','党纪学习教育','深入贯彻中央八项规定精神学习教育'],a:[0],e:'表4第1条：2026年党内集中教育为树立和践行正确政绩观学习教育，2026年春节假期后启动、7月底基本结束。'},
+  {id:34,t:'single',c:'年度部署',q:'树立和践行正确政绩观学习教育于2026年（  ）基本结束。',o:['7月底','6月底','8月底','12月底'],a:[0],e:'表4第1条：学习教育2026年春节假期后启动、7月底基本结束。'},
+  {id:35,t:'single',c:'年度部署',q:'树立和践行正确政绩观学习教育的总要求是（  ）。',o:['立党为公、为民造福、科学决策、真抓实干','实事求是、求真务实、调查研究、整改落实','学思想、强党性、重实践、建新功','以学铸魂、以学增智、以学正风、以学促干'],a:[0],e:'表4第2条：学习教育总要求是立党为公、为民造福、科学决策、真抓实干。'},
+  {id:36,t:'single',c:'年度部署',q:'树立和践行正确政绩观学习教育以（  ）为抓手。',o:['一体推进学查改','集中培训','专题研讨','开门教育'],a:[0],e:'表4第3条：以一体推进学查改为抓手，落实学习研讨、查摆问题、整改整治、建章立制、开门教育五项安排。'},
+  {id:37,t:'single',c:'年度部署',q:'学习贯彻习近平党建思想由（  ）作出部署。',o:['2026年6月15日全国党建工作座谈会','2026年7月1日庆祝建党105周年大会','党的二十届五中全会','二十届中央纪委五次全会'],a:[0],e:'表4第4条：2026年6月15日全国党建工作座谈会作出部署，"十四个坚持"构成其内涵要义。'},
+  {id:38,t:'single',c:'年度部署',q:'庆祝中国共产党成立105周年大会于（  ）举行。',o:['2026年7月1日','2026年6月15日','2026年10月26日','2026年8月1日'],a:[0],e:'表4第5条：2026年7月1日举行庆祝大会，习近平总书记发表重要讲话，提出"五个必须"的明确要求。'},
+  {id:39,t:'single',c:'年度部署',q:'党的二十届五中全会于2026年（  ）在北京举行。',o:['10月26日至29日','9月26日至29日','10月16日至19日','11月26日至29日'],a:[0],e:'表4第6条：党的二十届五中全会2026年10月26日至29日举行，审议通过《中共中央关于持之以恒推进全面从严治党若干重大问题的决定》。'},
+  {id:40,t:'single',c:'年度部署',q:'党的二十一大定于（  ）在北京召开。',o:['2027年下半年','2027年上半年','2026年下半年','2028年下半年'],a:[0],e:'表4第9条：党的二十一大2027年下半年在北京召开。'},
+  {id:41,t:'single',c:'年度部署',q:'"十五五"规划纲要于2026年3月12日由（  ）表决通过。',o:['十四届全国人大四次会议','全国政协十四届四次会议','党的二十届五中全会','国务院常务会议'],a:[0],e:'表4第10条：2026年3月12日十四届全国人大四次会议批准"十五五"规划纲要。'},
+  {id:42,t:'single',c:'年度部署',q:'"十五五"规划纲要提出，高等教育毛入学率达到（  ）。',o:['65%','60%','70%','75%'],a:[0],e:'表4第11条：高等教育毛入学率达到65%，劳动年龄人口平均受教育年限提高到11.7年。'},
+  {id:43,t:'single',c:'年度部署',q:'"十五五"规划纲要提出，劳动年龄人口平均受教育年限提高到（  ）。',o:['11.7年','10.5年','12年','9.5年'],a:[0],e:'表4第11条：劳动年龄人口平均受教育年限提高到11.7年，教育科技人才一体发展格局基本形成。'},
+  {id:44,t:'single',c:'年度部署',q:'《教育发展"十五五"规划》的文号是（  ）。',o:['国发〔2026〕19号','国发〔2026〕9号','教发〔2026〕19号','国办发〔2026〕19号'],a:[0],e:'表4第12条：《教育发展"十五五"规划》国发〔2026〕19号，2026年6月印发。'},
+  {id:45,t:'single',c:'年度部署',q:'教育的"三大属性"是（  ）。',o:['政治属性、人民属性、战略属性','政治属性、经济属性、文化属性','人民属性、战略属性、历史属性','政治属性、人民属性、时代属性'],a:[0],e:'表4第13条：教育的"三大属性"是政治属性、人民属性、战略属性。'},
+  {id:46,t:'single',c:'年度部署',q:'教育部第五批新时代高校党建"双创"工作，面向全国高校培育创建（  ）。',o:['10所示范高校、100个标杆院系、1000个样板支部','100所示范高校、1000个标杆院系、10000个样板支部','10所示范高校、50个标杆院系、500个样板支部','20所示范高校、200个标杆院系、2000个样板支部'],a:[0],e:'表4第14条：第五批建设周期2026—2027年，培育创建10所示范高校、100个标杆院系、1000个样板支部。'},
+  {id:47,t:'single',c:'年度部署',q:'党员5年内参加各类集中学习培训累计不少于（  ）。',o:['20天或160学时','15天或120学时','30天或240学时','10天或80学时'],a:[0],e:'表4第15条：党员5年内不少于20天或160学时，基层党组织书记不少于35天或280学时，党的创新理论学时占50%以上。'},
+  {id:48,t:'single',c:'年度部署',q:'2026年修订的《中国共产党发展党员工作细则》印发于（  ）。',o:['2026年5月','2026年3月','2026年1月','2026年7月'],a:[0],e:'表4第17条：《中国共产党发展党员工作细则》2026年5月修订印发，强调始终把政治标准放在首位。'},
+
+  {id:49,t:'single',c:'高校党建',q:'教育的根本任务是（  ）。',o:['立德树人','教书育人','科学研究','服务社会'],a:[0],e:'表5第1条：立德树人是根本任务；实施新时代立德树人工程，坚持全员全过程全方位全领域育人。'},
+  {id:50,t:'single',c:'高校党建',q:'"双带头人"是指教师党支部书记成为（  ）。',o:['党建带头人和学术带头人','党建带头人和教学带头人','学术带头人和行政负责人','组织委员和宣传委员'],a:[0],e:'表5第4条："双带头人"是教师党支部书记成为党建带头人和学术带头人，深入实施"强国行"专项行动。'},
+  {id:51,t:'single',c:'高校党建',q:'把（  ）作为评价教师队伍素质的第一标准。',o:['师德师风','教学成果','科研水平','学历层次'],a:[0],e:'表5第6条：把师德师风作为评价教师队伍素质的第一标准，落实新时代高校教师职业行为十项准则。'},
+  {id:52,t:'single',c:'高校党建',q:'"一融双高"是指推动党建与业务深度融合，以（  ）引领高质量发展。',o:['高质量党建','高水平科研','高层次人才','高效率管理'],a:[0],e:'表5第9条："一融双高"是推动党建与业务深度融合，以高质量党建引领高质量发展。'},
+  {id:53,t:'single',c:'高校党建',q:'意识形态阵地管理落实（  ）制度。',o:['"一会一报""一事一报"','"一案一报""一审一报"','"一月一报""一季一报"','"一校一报""一员一报"'],a:[0],e:'表5第11条：落实"一会一报""一事一报"制度，加强教材选用、课堂教学、涉外交流、网络平台管理。'},
+
+  /* ==================== 多选题 ==================== */
+  {id:54,t:'multiple',c:'基本理论',q:'"两个确立"的内容是（  ）。',o:['确立习近平同志党中央的核心、全党的核心地位','确立习近平新时代中国特色社会主义思想的指导地位','确立社会主义初级阶段基本路线','确立改革开放伟大决策'],a:[0,1],e:'表1第8条："两个确立"即确立习近平同志党中央的核心、全党的核心地位，确立习近平新时代中国特色社会主义思想的指导地位。'},
+  {id:55,t:'multiple',c:'基本理论',q:'"两个维护"的内容是（  ）。',o:['坚决维护习近平总书记党中央的核心、全党的核心地位','坚决维护党中央权威和集中统一领导','坚决维护党的团结统一','坚决维护社会主义制度'],a:[0,1],e:'表1第9条："两个维护"即坚决维护习近平总书记党中央的核心、全党的核心地位，坚决维护党中央权威和集中统一领导。'},
+  {id:56,t:'multiple',c:'基本理论',q:'"四个意识"包括（  ）。',o:['政治意识','大局意识','核心意识','看齐意识'],a:[0,1,2,3],e:'表1第10条："四个意识"是政治意识、大局意识、核心意识、看齐意识。'},
+  {id:57,t:'multiple',c:'基本理论',q:'"四个自信"包括（  ）。',o:['道路自信','理论自信','制度自信','文化自信'],a:[0,1,2,3],e:'表1第11条："四个自信"是道路自信、理论自信、制度自信、文化自信。'},
+  {id:58,t:'multiple',c:'基本理论',q:'"五位一体"总体布局包括（  ）。',o:['经济建设、政治建设','文化建设、社会建设','生态文明建设','党的建设'],a:[0,1,2],e:'表1第12条："五位一体"总体布局是经济建设、政治建设、文化建设、社会建设、生态文明建设。'},
+  {id:59,t:'multiple',c:'基本理论',q:'"四个全面"战略布局包括（  ）。',o:['全面建设社会主义现代化国家','全面深化改革','全面依法治国','全面从严治党'],a:[0,1,2,3],e:'表1第13条："四个全面"战略布局是全面建设社会主义现代化国家、全面深化改革、全面依法治国、全面从严治党。'},
+  {id:60,t:'multiple',c:'基本理论',q:'"两个结合"是指（  ）。',o:['把马克思主义基本原理同中国具体实际相结合','同中华优秀传统文化相结合','同世界发展趋势相结合','同现代科技革命相结合'],a:[0,1],e:'表1第18条："两个结合"是把马克思主义基本原理同中国具体实际相结合、同中华优秀传统文化相结合。'},
+  {id:61,t:'multiple',c:'基本理论',q:'"六个必须坚持"包括（  ）。',o:['必须坚持人民至上、自信自立','必须坚持守正创新、问题导向','必须坚持系统观念','必须坚持胸怀天下'],a:[0,1,2,3],e:'表1第19条："六个必须坚持"是必须坚持人民至上、自信自立、守正创新、问题导向、系统观念、胸怀天下。'},
+  {id:62,t:'multiple',c:'基本理论',q:'党的指导思想包括（  ）。',o:['马克思列宁主义、毛泽东思想','邓小平理论、"三个代表"重要思想','科学发展观','习近平新时代中国特色社会主义思想'],a:[0,1,2,3],e:'表1第5条：党的指导思想是马克思列宁主义、毛泽东思想、邓小平理论、"三个代表"重要思想、科学发展观、习近平新时代中国特色社会主义思想。'},
+  {id:63,t:'multiple',c:'组织制度',q:'民主集中制"四个服从"包括（  ）。',o:['党员个人服从党的组织','少数服从多数','下级组织服从上级组织','全党各个组织和全体党员服从党的全国代表大会和中央委员会'],a:[0,1,2,3],e:'表2第1条：党员个人服从党的组织，少数服从多数，下级组织服从上级组织，全党各个组织和全体党员服从党的全国代表大会和中央委员会。'},
+  {id:64,t:'multiple',c:'组织制度',q:'党的组织体系包括（  ）。',o:['党的中央组织','地方组织','基层组织','群众组织'],a:[0,1,2],e:'表2第2条：党的组织体系包括党的中央组织、地方组织、基层组织，形成上下贯通、执行有力的严密体系。'},
+  {id:65,t:'multiple',c:'组织制度',q:'"三会一课"中的"三会"是指（  ）。',o:['支部党员大会','支部委员会会议','党小组会','民主生活会'],a:[0,1,2],e:'"三会一课"中的"三会"指支部党员大会、支部委员会会议、党小组会，"一课"指党课。'},
+  {id:66,t:'multiple',c:'组织制度',q:'党章规定党员享有的权利包括（  ）。',o:['参加党的会议、阅读党内文件','接受教育培训、对党的工作提出建议和倡议','批评检举、行使表决权选举权和被选举权','申辩、向上级党组织提出请求'],a:[0,1,2,3],e:'表2第11条：党章规定党员享有参加党的会议、阅读党内文件、接受教育培训、对党的工作提出建议和倡议、批评检举、行使表决权选举权和被选举权、申辩、向上级党组织提出请求等8项权利。'},
+  {id:67,t:'multiple',c:'组织制度',q:'发展党员程序包括（  ）阶段。',o:['入党申请、入党积极分子确定和培养教育','发展对象确定和考察','预备党员接收','预备党员教育考察和转正'],a:[0,1,2,3],e:'表2第13条：发展党员程序包括入党申请、入党积极分子确定和培养教育、发展对象确定和考察、预备党员接收、预备党员教育考察和转正五个阶段。'},
+  {id:68,t:'multiple',c:'纪律作风',q:'监督执纪"四种形态"包括（  ）。',o:['经常开展批评和自我批评、约谈函询，让"红红脸、出出汗"成为常态','党纪轻处分、组织调整成为违纪处理的大多数','党纪重处分、重大职务调整的成为少数','严重违纪涉嫌违法立案审查的成为极少数'],a:[0,1,2,3],e:'表3第4条：监督执纪"四种形态"即题干四项内容。'},
+  {id:69,t:'multiple',c:'纪律作风',q:'中央八项规定内容包括（  ）。',o:['改进调查研究、精简会议活动','精简文件简报、规范出访活动','改进警卫工作、改进新闻报道','严格文稿发表、厉行勤俭节约'],a:[0,1,2,3],e:'表3第5条：中央八项规定包括改进调查研究、精简会议活动、精简文件简报、规范出访活动、改进警卫工作、改进新闻报道、严格文稿发表、厉行勤俭节约。'},
+  {id:70,t:'multiple',c:'纪律作风',q:'"七个有之"包括（  ）。',o:['搞任人唯亲、排斥异己的有之；搞团团伙伙、拉帮结派的有之','搞匿名诬告、制造谣言的有之；搞收买人心、拉动选票的有之','搞封官许愿、弹冠相庆的有之；搞自行其是、阳奉阴违的有之','搞尾大不掉、妄议中央的有之'],a:[0,1,2,3],e:'表3第9条："七个有之"即题干所列七种情形。'},
+  {id:71,t:'multiple',c:'纪律作风',q:'"三个区分开来"包括（  ）。',o:['把改革中因缺乏经验、先行先试出现的失误错误，同明知故犯的违纪违法行为区分开来','把上级尚无明确限制的探索性试验中的失误错误，同上级明令禁止后依然我行我素的违纪违法行为区分开来','把为推动发展的无意过失，同为谋取私利的违纪违法行为区分开来','把工作失误同违法犯罪区分开来'],a:[0,1,2],e:'表3第10条："三个区分开来"即前三项内容。'},
+  {id:72,t:'multiple',c:'年度部署',q:'党的二十届五中全会提出的"七个坚持"包括（  ）。',o:['坚持服务使命任务、坚持以党的政治建设为统领','坚持全面从严、坚持问题导向','坚持守正创新、坚持以上率下','坚持依规治党'],a:[0,1,2,3],e:'表4第7条："七个坚持"是坚持服务使命任务、坚持以党的政治建设为统领、坚持全面从严、坚持问题导向、坚持守正创新、坚持以上率下、坚持依规治党。'},
+  {id:73,t:'multiple',c:'年度部署',q:'习近平党建思想"十四个坚持"包括（  ）。',o:['坚持党的领导是中国特色社会主义最本质的特征；坚持党中央集中统一领导','坚持全面从严治党；坚持不忘初心、牢记使命','坚持以党的政治建设为统领；坚持用党的创新理论凝心铸魂','坚持锤炼坚强党性；坚持健全上下贯通、执行有力的组织体系'],a:[0,1,2,3],e:'题干列出的是"十四个坚持"的前八项；其余还包括坚持建设高素质干部队伍、推进作风建设常态化长效化、用严明纪律管全党治全党、一体推进"三不腐"、制度治党依规治党、落实管党治党政治责任。'},
+  {id:74,t:'multiple',c:'年度部署',q:'庆祝建党105周年大会讲话提出的"五个必须"包括（  ）。',o:['必须坚持党的基本理论、基本路线、基本方略','必须紧紧依靠人民创造历史伟业','必须积极应对前进道路上的风险挑战','必须持续推动构建人类命运共同体、必须持之以恒推进全面从严治党'],a:[0,1,2,3],e:'表4第5条、正文专题四："五个必须"即题干所列五项要求。'},
+  {id:75,t:'multiple',c:'年度部署',q:'政绩观学习教育重点抓好的环节包括（  ）。',o:['学习研讨、查摆问题','整改整治','建章立制','开门教育'],a:[0,1,2,3],e:'表4第3条：以一体推进学查改为抓手，落实学习研讨、查摆问题、整改整治、建章立制、开门教育五项安排。'},
+  {id:76,t:'multiple',c:'年度部署',q:'高校对照检视的重点包括（  ）。',o:['是否存在"政绩工程""形象工程"','是否存在重科研轻教学、重数量轻质量等评价偏差','学科专业设置是否与国家战略需求相适配','师生急难愁盼问题是否得到实质解决'],a:[0,1,2,3],e:'正文专题三（四）：高校对照检视六个重点，题干列出其中四项。'},
+  {id:77,t:'multiple',c:'纪律作风',q:'廉洁纪律要求包括（  ）。',o:['严禁违规收送礼品礼金','严禁违规吃喝','严禁公款旅游或以学习培训、党建活动名义变相旅游','严禁违规发放津补贴'],a:[0,1,2,3],e:'表3第13条：廉洁纪律要求即题干所列四项严禁。'},
+  {id:78,t:'multiple',c:'基本理论',q:'中国式现代化的本质要求包括（  ）。',o:['坚持中国共产党领导，坚持中国特色社会主义','实现高质量发展，发展全过程人民民主','丰富人民精神世界，实现全体人民共同富裕','促进人与自然和谐共生，推动构建人类命运共同体，创造人类文明新形态'],a:[0,1,2,3],e:'表1第15条：中国式现代化的本质要求共九项，即题干所列内容。'},
+  {id:79,t:'multiple',c:'纪律作风',q:'党的纪律处分种类包括（  ）。',o:['警告、严重警告','撤销党内职务','留党察看','开除党籍'],a:[0,1,2,3],e:'表3第2条：纪律处分种类为警告、严重警告、撤销党内职务、留党察看、开除党籍。'},
+  {id:80,t:'multiple',c:'高校党建',q:'党支部"七个有力"包括（  ）。',o:['教育党员有力、管理党员有力、监督党员有力','组织师生有力、宣传师生有力','凝聚师生有力','服务师生有力'],a:[0,1,2,3],e:'表5第8条：党支部"七个有力"是教育党员有力、管理党员有力、监督党员有力、组织师生有力、宣传师生有力、凝聚师生有力、服务师生有力。'},
+  {id:81,t:'multiple',c:'组织制度',q:'关于"三会一课"频率，下列表述正确的有（  ）。',o:['支部党员大会一般每季度召开1次','支部委员会会议一般每月召开1次','党小组会一般每月召开1次','党课每季度至少安排1次'],a:[0,1,2,3],e:'表2第5条：支部党员大会一般每季度1次，支委会、党小组会一般每月1次，党课每季度至少1次。'},
+  {id:82,t:'multiple',c:'高校党建',q:'高校党建重点任务包括（  ）。',o:['新时代立德树人工程','高校党员基本培训','"一站式"学生社区建设','"双带头人"教师党支部书记"强国行"专项行动'],a:[0,1,2,3],e:'正文专题六（三）、表5：均属于高校党建重点任务。'},
+  {id:83,t:'multiple',c:'纪律作风',q:'党的纪律包括（  ）。',o:['政治纪律、组织纪律','廉洁纪律、群众纪律','工作纪律','生活纪律'],a:[0,1,2,3],e:'表3第1条：党的六项纪律即政治纪律、组织纪律、廉洁纪律、群众纪律、工作纪律、生活纪律。'},
+
+  /* ==================== 判断题 ==================== */
+  {id:84,t:'judge',c:'基本理论',q:'党的根本宗旨是全心全意为人民服务。',o:['正确','错误'],a:[0],e:'表1第4条：党的根本宗旨是全心全意为人民服务。'},
+  {id:85,t:'judge',c:'基本理论',q:'党的最高理想和最终目标是实现中华民族伟大复兴。',o:['正确','错误'],a:[1],e:'错误。党的最高理想和最终目标是实现共产主义；实现中华民族伟大复兴是初心使命的重要内容。'},
+  {id:86,t:'judge',c:'基本理论',q:'"四个意识"包括政治意识、大局意识、核心意识、看齐意识。',o:['正确','错误'],a:[0],e:'表1第10条："四个意识"是政治意识、大局意识、核心意识、看齐意识。'},
+  {id:87,t:'judge',c:'基本理论',q:'"四个自信"包括道路自信、理论自信、制度自信、文化自信。',o:['正确','错误'],a:[0],e:'表1第11条："四个自信"是道路自信、理论自信、制度自信、文化自信。'},
+  {id:88,t:'judge',c:'基本理论',q:'党的群众路线是"一切为了群众，一切依靠群众，从群众中来，到群众中去"。',o:['正确','错误'],a:[0],e:'表1第7条：表述正确。'},
+  {id:89,t:'judge',c:'组织制度',q:'民主集中制"四个服从"中包括"少数服从多数"。',o:['正确','错误'],a:[0],e:'表2第1条："四个服从"包括党员个人服从党的组织，少数服从多数，下级组织服从上级组织，全党各个组织和全体党员服从党的全国代表大会和中央委员会。'},
+  {id:90,t:'judge',c:'组织制度',q:'高校党的基层委员会每届任期为3年。',o:['正确','错误'],a:[1],e:'错误。表2第4条：高校党的基层委员会每届任期5年；院（系）党组织、党支部委员会每届任期3年。'},
+  {id:91,t:'judge',c:'组织制度',q:'院（系）党组织、党支部委员会每届任期为3年。',o:['正确','错误'],a:[0],e:'表2第4条：表述正确。'},
+  {id:92,t:'judge',c:'组织制度',q:'支部党员大会一般每月召开1次。',o:['正确','错误'],a:[1],e:'错误。表2第5条：支部党员大会一般每季度召开1次；支委会、党小组会一般每月1次。'},
+  {id:93,t:'judge',c:'组织制度',q:'党课每季度至少安排1次。',o:['正确','错误'],a:[0],e:'表2第5条：党课每季度至少安排1次。'},
+  {id:94,t:'judge',c:'组织制度',q:'主题党日每月相对固定1天开展。',o:['正确','错误'],a:[0],e:'表2第6条：主题党日每月相对固定1天开展。'},
+  {id:95,t:'judge',c:'组织制度',q:'组织生活会每年至少召开1次，一般安排在第四季度。',o:['正确','错误'],a:[0],e:'表2第7条：表述正确。'},
+  {id:96,t:'judge',c:'组织制度',q:'民主评议党员每年开展1次，通常与组织生活会结合进行。',o:['正确','错误'],a:[0],e:'表2第8条：表述正确。'},
+  {id:97,t:'judge',c:'组织制度',q:'党支部书记与党员之间每年至少开展1次谈心谈话。',o:['正确','错误'],a:[0],e:'表2第9条：谈心谈话每年至少开展1次。'},
+  {id:98,t:'judge',c:'组织制度',q:'入党介绍人由1名正式党员担任。',o:['正确','错误'],a:[1],e:'错误。表2第15条：入党介绍人由2名正式党员担任。'},
+  {id:99,t:'judge',c:'组织制度',q:'预备党员的预备期为1年。',o:['正确','错误'],a:[0],e:'表2第16条：预备期为1年，预备期满应及时讨论其转正问题。'},
+  {id:100,t:'judge',c:'组织制度',q:'发展对象集中培训一般不少于3天或24个学时。',o:['正确','错误'],a:[0],e:'表2第14条：表述正确。'},
+  {id:101,t:'judge',c:'组织制度',q:'除个别特殊情况外，未经培训不能发展入党。',o:['正确','错误'],a:[0],e:'表2第14条：表述正确。'},
+  {id:102,t:'judge',c:'组织制度',q:'党费可以预交、补交、代交。',o:['正确','错误'],a:[1],e:'错误。表2第17条：党费不得预交、补交、代交。'},
+  {id:103,t:'judge',c:'纪律作风',q:'留党察看处分最长不超过二年。',o:['正确','错误'],a:[0],e:'表3第3条：留党察看分为一年、二年，最长不超过二年。'},
+  {id:104,t:'judge',c:'纪律作风',q:'纪律处分种类包括警告、严重警告、撤销党内职务、留党察看、开除党籍。',o:['正确','错误'],a:[0],e:'表3第2条：表述正确。'},
+  {id:105,t:'judge',c:'纪律作风',q:'"四风"包括形式主义、官僚主义、享乐主义、奢靡之风。',o:['正确','错误'],a:[0],e:'表3第6条：表述正确。'},
+  {id:106,t:'judge',c:'纪律作风',q:'巡视是政治巡视，本质是政治监督。',o:['正确','错误'],a:[0],e:'表3第11条：表述正确。'},
+  {id:107,t:'judge',c:'年度部署',q:'党的二十届五中全会于2026年10月26日至29日在北京举行。',o:['正确','错误'],a:[0],e:'表4第6条：表述正确。'},
+  {id:108,t:'judge',c:'年度部署',q:'党的二十一大将于2027年下半年在北京召开。',o:['正确','错误'],a:[0],e:'表4第9条：表述正确。'},
+  {id:109,t:'judge',c:'年度部署',q:'"十五五"规划纲要于2026年3月12日由十四届全国人大四次会议批准。',o:['正确','错误'],a:[0],e:'表4第10条：表述正确。'},
+  {id:110,t:'judge',c:'年度部署',q:'"十五五"规划纲要提出高等教育毛入学率达到65%。',o:['正确','错误'],a:[0],e:'表4第11条：表述正确。'},
+  {id:111,t:'judge',c:'年度部署',q:'党员5年内参加各类集中学习培训累计不少于20天或160学时。',o:['正确','错误'],a:[0],e:'表4第15条：表述正确。'},
+  {id:112,t:'judge',c:'年度部署',q:'党的创新理论教育学时占总学时50%以上。',o:['正确','错误'],a:[0],e:'表4第15条：党的创新理论学时占50%以上。'},
+  {id:113,t:'judge',c:'高校党建',q:'师德师风是评价教师队伍素质的第一标准。',o:['正确','错误'],a:[0],e:'表5第6条：表述正确。'},
+  {id:114,t:'judge',c:'高校党建',q:'高校实行校长负责制。',o:['正确','错误'],a:[1],e:'错误。表2第3条：高校实行党委领导下的校长负责制。'},
+  {id:115,t:'judge',c:'年度部署',q:'2026年是中国共产党成立105周年。',o:['正确','错误'],a:[0],e:'汇编开篇：2026年是中国共产党成立105周年。'},
+  {id:116,t:'judge',c:'年度部署',q:'树立和践行正确政绩观学习教育于2026年7月底基本结束。',o:['正确','错误'],a:[0],e:'表4第1条：2026年春节假期后启动、7月底基本结束。'},
+  {id:117,t:'judge',c:'年度部署',q:'庆祝中国共产党成立105周年大会于2026年7月1日举行。',o:['正确','错误'],a:[0],e:'表4第5条：表述正确。'},
+  {id:118,t:'judge',c:'年度部署',q:'教育的"三大属性"是政治属性、人民属性、战略属性。',o:['正确','错误'],a:[0],e:'表4第13条：表述正确。'}
+];
+
+const CATEGORIES = ['基本理论','组织制度','纪律作风','年度部署','高校党建'];
+
+</script>
+<script>
+const S = {
+  page:'home', mode:'sequence', cat:'', list:[], idx:0,
+  selected:[], submitted:false, records:[], startTime:0,
+  lastMode:'sequence', lastCat:''
+};
+const $ = id => document.getElementById(id);
+const store = {
+  get(k,d){ try{ return JSON.parse(localStorage.getItem(k)) ?? d }catch(e){ return d } },
+  set(k,v){ localStorage.setItem(k,JSON.stringify(v)) }
+};
+let DB = {
+  wrong: store.get('dq_wrong',{}),
+  history: store.get('dq_history',[]),
+  done: store.get('dq_done',0),
+  correct: store.get('dq_correct',0)
+};
+function saveDB(){ store.set('dq_wrong',DB.wrong); store.set('dq_history',DB.history); store.set('dq_done',DB.done); store.set('dq_correct',DB.correct) }
+
+function toast(msg){
+  const t=$('toast'); t.textContent=msg; t.classList.add('show');
+  clearTimeout(t._t); t._t=setTimeout(()=>t.classList.remove('show'),1800);
+}
+function showPage(p){
+  S.page=p;
+  document.querySelectorAll('.page').forEach(el=>el.classList.remove('active'));
+  $('page-'+p).classList.add('active');
+  $('app').scrollTop=0;
+  document.querySelectorAll('.tabbar-item').forEach(el=>el.classList.toggle('active',el.dataset.page===p));
+  $('tabbar').classList.toggle('hidden',p==='quiz'||p==='result');
+  if(p==='home') renderHome();
+  if(p==='cats') renderCats();
+  if(p==='wrong') renderWrong();
+  if(p==='me') renderMe();
+}
+function renderHome(){
+  $('statTotal').textContent=QUESTION_BANK.length;
+  $('statDone').textContent=DB.done;
+  $('statRate').textContent=(DB.done?Math.round(DB.correct/DB.done*100):0)+'%';
+}
+function renderCats(){
+  const counts={}; CATEGORIES.forEach(c=>counts[c]=QUESTION_BANK.filter(q=>q.c===c).length);
+  $('catList').innerHTML=CATEGORIES.map((c,i)=>`
+    <div class="cat-card" onclick="startQuiz('category','${c}')">
+      <div class="cat-index">${['①','②','③','④','⑤'][i]}</div>
+      <div class="cat-info"><h3>${c}</h3><p>共 ${counts[c]} 道题 · 含单选/多选/判断</p></div>
+      <div class="cat-arrow">›</div>
+    </div>`).join('');
+}
+function startQuiz(mode,cat){
+  S.lastMode=mode; S.lastCat=cat||'';
+  let list=[];
+  if(mode==='sequence') list=[...QUESTION_BANK];
+  else if(mode==='category') list=QUESTION_BANK.filter(q=>q.c===cat);
+  else if(mode==='random') list=[...QUESTION_BANK].sort(()=>Math.random()-.5).slice(0,20);
+  else if(mode==='wrong'){
+    const ids=Object.keys(DB.wrong).map(Number);
+    list=QUESTION_BANK.filter(q=>ids.includes(q.id));
+    if(!list.length){ toast('错题本还是空的，先去练习吧'); return }
+  }
+  if(!list.length){ toast('暂无题目'); return }
+  S.mode=mode; S.cat=cat||''; S.list=list; S.idx=0; S.records=[]; S.startTime=Date.now();
+  $('quizTitle').textContent={sequence:'顺序练习',category:(cat+'练习'),random:'随机测试',wrong:'错题重练'}[mode];
+  showPage('quiz'); renderQuestion();
+}
+function quitQuiz(){ if(confirm('确定退出本次答题吗？当前进度将不会保存。')) showPage('home') }
+function renderQuestion(){
+  const q=S.list[S.idx]; S.selected=[]; S.submitted=false;
+  $('quizCount').textContent=(S.idx+1)+' / '+S.list.length;
+  $('progressFill').style.width=((S.idx)/S.list.length*100)+'%';
+  $('typeTag').textContent={single:'单选题',multiple:'多选题',judge:'判断题'}[q.t];
+  $('catTag').textContent=q.c;
+  $('qText').textContent=q.q;
+  $('feedback').className='feedback'; $('feedback').innerHTML='';
+  const letters=['A','B','C','D','E','F'];
+  $('options').innerHTML=q.o.map((o,i)=>`
+    <div class="opt" data-i="${i}" onclick="selectOpt(${i})">
+      <div class="opt-key">${q.t==='judge'?(i===0?'√':'×'):letters[i]}</div>
+      <div class="opt-text">${o}</div>
+    </div>`).join('');
+  const btn=$('submitBtn'); btn.textContent='提交答案'; btn.disabled=true;
+}
+function selectOpt(i){
+  if(S.submitted) return;
+  const q=S.list[S.idx];
+  if(q.t==='multiple'){
+    const p=S.selected.indexOf(i);
+    if(p>=0) S.selected.splice(p,1); else S.selected.push(i);
+  } else S.selected=[i];
+  document.querySelectorAll('.opt').forEach(el=>el.classList.toggle('selected',S.selected.includes(Number(el.dataset.i))));
+  $('submitBtn').disabled=S.selected.length===0;
+}
+function submitAnswer(){
+  if(S.submitted||!S.selected.length) return;
+  const q=S.list[S.idx]; S.submitted=true;
+  const sel=[...S.selected].sort((a,b)=>a-b), ans=[...q.a].sort((a,b)=>a-b);
+  const ok=JSON.stringify(sel)===JSON.stringify(ans);
+  S.records.push({id:q.id,ok,sel});
+  DB.done++; if(ok) DB.correct++; else {
+    const w=DB.wrong[q.id]||{n:0}; w.n++; DB.wrong[q.id]=w;
+  }
+  saveDB();
+  document.querySelectorAll('.opt').forEach(el=>{
+    const i=Number(el.dataset.i); el.classList.add('disabled');
+    el.classList.remove('selected');
+    if(ans.includes(i)) el.classList.add('correct');
+    else if(sel.includes(i)) el.classList.add('wrong');
+  });
+  const fb=$('feedback');
+  fb.className='feedback show '+(ok?'ok':'no');
+  const letters=['A','B','C','D','E','F'];
+  const ansText=ans.map(i=>q.t==='judge'?(i===0?'正确':'错误'):letters[i]+'. '+q.o[i]).join('；');
+  fb.innerHTML=`
+    <div class="fb-title">${ok?'✓ 回答正确':'✗ 回答错误'}</div>
+    <div>${q.e}</div>
+    <div class="fb-ans">正确答案：<b>${ansText}</b></div>`;
+  $('submitBtn').textContent = S.idx===S.list.length-1 ? '查看成绩' : '下一题';
+  $('submitBtn').disabled=false;
+  $('progressFill').style.width=((S.idx+1)/S.list.length*100)+'%';
+  $('app').scrollTop=$('app').scrollHeight;
+}
+function nextQuestion(){
+  if(S.idx<S.list.length-1){ S.idx++; renderQuestion(); $('app').scrollTop=0 }
+  else finishQuiz();
+}
+function handleSubmit(){ if(S.submitted) nextQuestion(); else submitAnswer(); }
+function finishQuiz(){
+  const correct=S.records.filter(r=>r.ok).length, total=S.records.length;
+  const score=Math.round(correct/total*100), rate=score;
+  const sec=Math.round((Date.now()-S.startTime)/1000), mins=Math.max(1,Math.round(sec/60));
+  DB.history.unshift({date:new Date().toLocaleString('zh-CN',{month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'}),score,correct,total,mode:S.lastMode,cat:S.lastCat});
+  DB.history=DB.history.slice(0,30); saveDB();
+  $('scoreNum').textContent=score;
+  $('scoreCircle').style.strokeDashoffset=377*(1-score/100);
+  $('resultTitle').textContent=score>=90?'优秀！学习扎实':score>=75?'良好！继续保持':score>=60?'及格！还需巩固':'加油！加强学习';
+  $('resultSub').textContent=`共 ${total} 题，答对 ${correct} 题，答错 ${total-correct} 题`;
+  $('resCorrect').textContent=correct; $('resWrong').textContent=total-correct;
+  $('resRate').textContent=rate+'%'; $('resTime').textContent=mins+'′';
+  const wrongs=S.records.filter(r=>!r.ok);
+  $('reviewWrap').innerHTML=wrongs.length?`
+    <div class="section-title">错题回顾（${wrongs.length}）</div>
+    <div class="wrong-review">
+      ${wrongs.map(r=>{const q=QUESTION_BANK.find(x=>x.id===r.id); return `
+        <div class="review-item">
+          <div class="review-q">${q.q}</div>
+          <div class="review-a">✓ 正确答案：${q.a.map(i=>q.t==='judge'?(i===0?'正确':'错误'):['A','B','C','D','E','F'][i]).join('、')}</div>
+          <div class="review-e">${q.e}</div>
+        </div>`}).join('')}
+    </div>`:`<div class="tip-card" style="margin-top:14px">🎉 太棒了，本次答题全部正确！</div>`;
+  showPage('result');
+}
+function renderWrong(){
+  const ids=Object.keys(DB.wrong).map(Number);
+  const list=QUESTION_BANK.filter(q=>ids.includes(q.id));
+  $('wrongSub').textContent=list.length?`共收录 ${list.length} 道错题，建议及时复习巩固`:'自动收录答错题目，便于查漏补缺';
+  $('wrongList').innerHTML=list.length?list.map(q=>`
+    <div class="wrong-card">
+      <div class="q-meta"><span class="type-tag">${{single:'单选题',multiple:'多选题',judge:'判断题'}[q.t]}</span><span class="cat-tag">${q.c}</span><span class="wrong-count">错 ${DB.wrong[q.id].n} 次</span></div>
+      <h4>${q.q}</h4>
+      <div class="review-a">✓ 正确答案：${q.a.map(i=>q.t==='judge'?(i===0?'正确':'错误'):['A','B','C','D','E','F'][i]).join('、')}</div>
+      <div class="review-e">${q.e}</div>
+    </div>`).join(''):`<div class="empty"><div class="empty-icon">📭</div><p>暂无错题，继续保持！</p></div>`;
+}
+function renderMe(){
+  $('meDone').textContent=DB.done; $('meCorrect').textContent=DB.correct;
+  $('meRate').textContent=(DB.done?Math.round(DB.correct/DB.done*100):0)+'%';
+  $('historyList').innerHTML=DB.history.length?DB.history.map(h=>`
+    <div class="history-card">
+      <div class="history-score">${h.score}</div>
+      <div class="history-info"><h4>${{sequence:'顺序练习',category:(h.cat+'练习'),random:'随机测试',wrong:'错题重练'}[h.mode]}</h4><p>答对 ${h.correct}/${h.total} 题 · 正确率 ${h.score}%</p></div>
+      <div class="history-date">${h.date}</div>
+    </div>`).join(''):`<div class="empty"><div class="empty-icon">📊</div><p>还没有测试记录</p></div>`;
+}
+function clearAll(){
+  if(!confirm('确定清除全部学习数据吗？此操作不可恢复。')) return;
+  DB={wrong:{},history:[],done:0,correct:0}; saveDB(); renderMe(); toast('已清除全部学习数据');
+}
+renderHome();
+</script>
+</body>
+</html>
